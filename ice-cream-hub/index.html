@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ice Cream Hub 🍦 - Scoops of Joy, Delivered to You</title>
+  <meta name="description" content="Artisanal ice cream made with love. Browse 10 delicious flavors including Summer Specials." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo">🍦 Ice Cream Hub</a>
+    <ul class="navbar-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li id="nav-auth"><a href="login.html">Login</a></li>
+      <li id="nav-user" style="display:none; align-items:center; gap:0.5rem;">
+        <span class="user-badge" id="nav-username"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </li>
+    </ul>
+    <a href="cart.html" class="cart-btn" title="Cart">
+      🛒
+      <span class="cart-count hidden" id="cart-count-badge">0</span>
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="tag">NEW</span>
+        Summer flavors have arrived! ☀️
+      </div>
+      <h1>Scoops of Joy,<br/><span class="highlight">Delivered to You.</span></h1>
+      <p>Artisanal ice cream made with love, fresh ingredients,<br/>and a sprinkle of magic. Treat yourself today!</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="products.html" class="btn-primary">🍦 Explore Menu</a>
+        <a href="#summer-special" class="btn-secondary">☀️ Summer Specials</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMER SPECIAL SECTION -->
+  <div id="summer-special">
+    <div class="section">
+      <div class="summer-banner">
+        <div class="summer-banner-icon">☀️</div>
+        <div>
+          <h3>Summer Special Collection</h3>
+          <p>Our hottest flavors of the season — hand-picked, limited time, and absolutely delicious!</p>
+        </div>
+      </div>
+
+      <div class="section-title">Summer Specials 🌟</div>
+      <div class="section-subtitle">Limited-time flavors made for the season</div>
+      <div class="products-grid" id="summer-grid"></div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div style="background: linear-gradient(180deg, transparent, rgba(244,63,126,0.04));">
+    <div class="section">
+      <div class="section-title">Popular Picks 🍨</div>
+      <div class="section-subtitle">Customer favorites you'll love</div>
+      <div class="products-grid" id="featured-grid"></div>
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href="products.html" class="btn-primary">View All 10 Flavors →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">🍦 Ice Cream Hub</div>
+    <p>Made with love & fresh ingredients · &copy; 2025 Ice Cream Hub</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Render summer specials
+    const summerGrid = document.getElementById('summer-grid');
+    PRODUCTS.filter(p => p.isSpecial).forEach((p, i) => {
+      summerGrid.appendChild(createProductCard(p, i));
+    });
+
+    // Render featured (non-special products)
+    const featuredGrid = document.getElementById('featured-grid');
+    PRODUCTS.filter(p => !p.isSpecial).slice(0, 4).forEach((p, i) => {
+      featuredGrid.appendChild(createProductCard(p, i));
+    });
+  </script>
+</body>
+</html>

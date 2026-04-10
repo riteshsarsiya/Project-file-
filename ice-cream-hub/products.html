@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Menu - Ice Cream Hub 🍦</title>
+  <meta name="description" content="Browse all 10 delicious ice cream flavors including Summer Specials." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo">🍦 Ice Cream Hub</a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li id="nav-auth"><a href="login.html">Login</a></li>
+      <li id="nav-user" style="display:none; align-items:center; gap:0.5rem;">
+        <span class="user-badge" id="nav-username"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </li>
+    </ul>
+    <a href="cart.html" class="cart-btn" title="Cart">
+      🛒
+      <span class="cart-count hidden" id="cart-count-badge">0</span>
+    </a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="section-title">Our Full Menu 🍨</div>
+    <div class="section-subtitle">From classic vanilla to tropical mango magic, find your perfect scoop right here.</div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all"     onclick="setFilter('all', this)">All Flavors</button>
+    <button class="filter-tab"        data-filter="summer"  onclick="setFilter('summer', this)">☀️ Summer Specials</button>
+    <button class="filter-tab"        data-filter="classic" onclick="setFilter('classic', this)">Classic</button>
+    <button class="filter-tab"        data-filter="premium" onclick="setFilter('premium', this)">Premium (₹75+)</button>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="section" style="padding-top: 0;">
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">🍦 Ice Cream Hub</div>
+    <p>Made with love & fresh ingredients · &copy; 2025 Ice Cream Hub</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function setFilter(filter, btn) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(filter);
+    }
+
+    renderProducts('all');
+  </script>
+</body>
+</html>

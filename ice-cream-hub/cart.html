@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart - Ice Cream Hub 🍦</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo">🍦 Ice Cream Hub</a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li id="nav-auth"><a href="login.html">Login</a></li>
+      <li id="nav-user" style="display:none; align-items:center; gap:0.5rem;">
+        <span class="user-badge" id="nav-username"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </li>
+    </ul>
+    <a href="cart.html" class="cart-btn active" title="Cart">
+      🛒
+      <span class="cart-count hidden" id="cart-count-badge">0</span>
+    </a>
+  </nav>
+
+  <!-- CART PAGE -->
+  <div class="cart-page">
+    <h1 class="cart-page-title">🛒 Your Cart</h1>
+    <div id="cart-container"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">🍦 Ice Cream Hub</div>
+    <p>Made with love & fresh ingredients · &copy; 2025 Ice Cream Hub</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    renderCart();
+  </script>
+</body>
+</html>

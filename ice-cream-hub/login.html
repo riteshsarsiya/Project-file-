@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign Up - Ice Cream Hub 🍦</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo">🍦 Ice Cream Hub</a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li id="nav-auth"><a href="login.html" class="active">Login</a></li>
+      <li id="nav-user" style="display:none; align-items:center; gap:0.5rem;">
+        <span class="user-badge" id="nav-username"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </li>
+    </ul>
+    <a href="cart.html" class="cart-btn" title="Cart">
+      🛒
+      <span class="cart-count hidden" id="cart-count-badge">0</span>
+    </a>
+  </nav>
+
+  <!-- AUTH PAGE -->
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="auth-logo-icon">🍦</span>
+        <div class="auth-title">Welcome to the Hub</div>
+        <div class="auth-subtitle">Sign in to earn rewards and track your orders.</div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab active" data-tab="login"  onclick="switchTab('login')">Login</button>
+        <button class="tab"        data-tab="signup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- AUTH MESSAGE -->
+      <div id="auth-msg" class="auth-msg"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="login-username">Username</label>
+          <input class="form-input" type="text" id="login-username" placeholder="e.g. icecremlover99" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-input" type="password" id="login-password" placeholder="Your password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-primary btn-full">Log In</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signup-form" class="auth-form" style="display:none;" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label" for="signup-username">Username</label>
+          <input class="form-input" type="text" id="signup-username" placeholder="Choose a username" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Email</label>
+          <input class="form-input" type="email" id="signup-email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Password</label>
+          <input class="form-input" type="password" id="signup-password" placeholder="Min. 6 characters" autocomplete="new-password" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-confirm">Confirm Password</label>
+          <input class="form-input" type="password" id="signup-confirm" placeholder="Repeat your password" autocomplete="new-password" required />
+        </div>
+        <button type="submit" class="btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">🍦 Ice Cream Hub</div>
+    <p>Made with love & fresh ingredients · &copy; 2025 Ice Cream Hub</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (getCurrentUser()) {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
